@@ -1,12 +1,23 @@
 import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { getEnvVars } from "@/lib/env";
 
 /**
- * Cliente Supabase para uso en Client Components.
- * Consume `getEnvVars()` centralizado en `@/lib/env` para evitar
- * duplicación con el cliente de servidor.
+ * Cliente Supabase browser con patrón singleton explícito.
+ *
+ * Aunque createBrowserClient internamente deduplica por URL+key, el patrón
+ * de llamar createClient() dentro del render genera una nueva referencia
+ * de `supabase.auth` en cada render. Eso rompe arrays de dependencias de
+ * hooks y dispara re-ejecuciones innecesarias de efectos.
+ *
+ * Con el cache a nivel de módulo garantizamos una sola instancia durante
+ * toda la vida de la sesión del browser.
  */
-export function createClient() {
+let client: SupabaseClient | null = null;
+
+export function createClient(): SupabaseClient {
+  if (client) return client;
   const { url, anonKey } = getEnvVars();
-  return createBrowserClient(url, anonKey);
+  client = createBrowserClient(url, anonKey);
+  return client;
 }
