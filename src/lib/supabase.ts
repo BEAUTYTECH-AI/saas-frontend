@@ -1,8 +1,12 @@
 import { createBrowserClient } from "@supabase/ssr";
+import { getEnvVars } from "@/lib/env";
 
+/**
+ * Cliente Supabase para uso en Client Components.
+ * Consume `getEnvVars()` centralizado en `@/lib/env` para evitar
+ * duplicación con el cliente de servidor.
+ */
 export function createClient() {
-  return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const { url, anonKey } = getEnvVars();
+  return createBrowserClient(url, anonKey);
 }

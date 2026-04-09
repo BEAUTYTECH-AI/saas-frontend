@@ -234,10 +234,12 @@
 }
 
 /* Labels */
+/* a11y: font-size 12px y opacity 0.6 para mejorar legibilidad sin
+   romper la estética minimalista del diseño original (antes 11px / 0.5). */
 .login-label {
   display: block;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-weight: 400;
@@ -292,9 +294,30 @@
   box-shadow: 0 10px 40px rgba(107, 78, 158, 0.5);
 }
 
+/* a11y: indicador de foco visible con el dorado de la paleta para
+   cumplir WCAG 2.4.7 (Focus Visible). Solo aparece en navegación por
+   teclado, nunca con click del mouse. */
+.login-btn:focus-visible {
+  outline: 2px solid #C9A55C;
+  outline-offset: 2px;
+}
+
 .login-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+/* a11y: respeta la preferencia del usuario por reducir movimiento.
+   Desactiva todas las animaciones decorativas del login para usuarios
+   con sensibilidad vestibular (WCAG 2.3.3 Animation from Interactions). */
+@media (prefers-reduced-motion: reduce) {
+  .logo-float,
+  .glow-purple,
+  .glow-gold,
+  .logo-glow,
+  .login-btn {
+    animation: none;
+  }
 }
 
 /* Error message */

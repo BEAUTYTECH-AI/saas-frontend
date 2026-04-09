@@ -5,9 +5,14 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase";
 
+// Instancia del cliente Supabase a nivel de módulo: se crea una sola vez
+// al cargar el módulo, no en cada render del componente. Esto evita que
+// `useEffect` observe una nueva referencia cada render y previene loops
+// de efectos, además de ahorrar trabajo innecesario en los re-renders.
+const supabase = createClient();
+
 export default function LoginPage() {
   const router = useRouter();
-  const supabase = createClient();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,14 +21,19 @@ export default function LoginPage() {
   const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
+    // Usamos getUser() en lugar de getSession() porque getSession() solo
+    // lee las cookies localmente y su user object no está verificado.
+    // getUser() contacta al servidor de Supabase Auth para validar el token.
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
         router.replace("/dashboard");
       } else {
         setCheckingSession(false);
       }
     });
-  }, [router, supabase.auth]);
+    // `supabase` es constante de módulo (fuera del componente), no necesita
+    // estar en el array de deps.
+  }, [router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -137,12 +147,18 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Registration link */}
+        {/* Registration — deshabilitado hasta que exista la página.
+            Usamos <span aria-disabled="true"> en lugar de <a href="#"> para
+            evitar que lectores de pantalla y usuarios de teclado lo perciban
+            como un enlace navegable roto. */}
         <p className="mt-5 text-sm text-[#6B6B6B] text-center">
           ¿No tienes cuenta?{" "}
-          <a href="#" className="text-[#C9A55C] hover:text-[#E8D4A8] transition-colors">
-            Regístrate
-          </a>
+          <span
+            aria-disabled="true"
+            className="text-[#C9A55C] cursor-not-allowed"
+          >
+            Próximamente
+          </span>
         </p>
       </div>
     </div>
