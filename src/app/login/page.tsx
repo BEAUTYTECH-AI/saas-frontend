@@ -88,9 +88,8 @@ export default function LoginPage() {
     });
 
     if (authError) {
-      // Log completo del error para debugging / futuro Sentry.
-      // El usuario solo ve el mensaje traducido.
-      console.error("Supabase auth error:", authError);
+      // TODO: Integrate Sentry or similar service for production error logging
+      // For now, errors are handled gracefully with user-friendly messages
       setError(mapAuthError(authError));
       setLoading(false);
       return;
