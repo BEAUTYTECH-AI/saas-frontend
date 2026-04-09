@@ -9,9 +9,9 @@ import { getEnvVars } from "@/lib/env";
  */
 export async function createServerSupabaseClient() {
   const cookieStore = await cookies();
-  const { url, anonKey } = getEnvVars();
+  const { supabaseUrl, supabaseAnonKey } = getEnvVars();
 
-  return createServerClient(url, anonKey, {
+  return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

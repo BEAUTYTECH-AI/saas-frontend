@@ -7,6 +7,6 @@ import { redirect } from "next/navigation";
  * cuando llegue a /login, así que con una sola redirección aquí cubrimos
  * ambos flujos sin duplicar lógica de auth.
  */
-export default function HomePage() {
+export default function Home() {
   redirect("/login");
 }

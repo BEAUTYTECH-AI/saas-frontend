@@ -7,21 +7,21 @@
  * validación de variables ausentes falla temprano con un mensaje claro
  * en lugar de romperse en tiempo de ejecución con un error opaco.
  */
-export function getEnvVars(): { url: string; anonKey: string } {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+export function getEnvVars(): { supabaseUrl: string; supabaseAnonKey: string } {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!url) {
+  if (!supabaseUrl) {
     throw new Error(
       "Missing environment variable: NEXT_PUBLIC_SUPABASE_URL"
     );
   }
 
-  if (!anonKey) {
+  if (!supabaseAnonKey) {
     throw new Error(
       "Missing environment variable: NEXT_PUBLIC_SUPABASE_ANON_KEY"
     );
   }
 
-  return { url, anonKey };
+  return { supabaseUrl, supabaseAnonKey };
 }

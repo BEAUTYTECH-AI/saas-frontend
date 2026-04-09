@@ -17,7 +17,7 @@ let client: SupabaseClient | null = null;
 
 export function createClient(): SupabaseClient {
   if (client) return client;
-  const { url, anonKey } = getEnvVars();
-  client = createBrowserClient(url, anonKey);
+  const { supabaseUrl, supabaseAnonKey } = getEnvVars();
+  client = createBrowserClient(supabaseUrl, supabaseAnonKey);
   return client;
 }

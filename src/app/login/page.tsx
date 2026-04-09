@@ -1,5 +1,10 @@
 "use client";
 
+// Forzamos render dinámico: la página lee cookies de Supabase Auth vía
+// getUser() en el efecto inicial. Aunque es un Client Component, evitamos
+// cualquier optimización estática que pudiera cachear estado de sesión.
+export const dynamic = "force-dynamic";
+
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
