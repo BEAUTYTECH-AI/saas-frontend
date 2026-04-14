@@ -5,7 +5,10 @@
       "Bash(npx shadcn@latest init -d)",
       "Bash(npx shadcn@latest add avatar separator tooltip)",
       "Bash(npx tsc:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(gh pr:*)",
+      "Bash(npm list:*)",
+      "Bash(npm audit:*)"
     ]
   }
 }
