@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { LogOut } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { createClient } from "@/lib/supabase/client";
 
 const supabase = createClient();
+
+const PAGE_NAMES: Record<string, string> = {
+  "/dashboard": "Inicio",
+  "/dashboard/conversations": "Conversaciones",
+  "/dashboard/contacts": "Contactos",
+  "/dashboard/reports": "Reportes",
+  "/dashboard/settings": "Configuración",
+};
 
 type UserInfo = {
   fullName: string;
@@ -26,7 +33,10 @@ function getInitials(name: string): string {
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
+
+  const pageTitle = PAGE_NAMES[pathname] ?? "Dashboard";
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => {
@@ -57,33 +67,29 @@ export function Header() {
   }
 
   return (
-    <header className="h-14 shrink-0 bg-white border-b border-border px-6 flex items-center justify-end gap-4">
-      {userInfo && (
-        <div className="text-right">
-          <p className="text-sm font-medium leading-none text-foreground">
-            {userInfo.fullName}
-          </p>
-          {userInfo.orgName && (
-            <p className="text-xs mt-0.5 text-brand-secondary">
-              {userInfo.orgName}
-            </p>
-          )}
-        </div>
-      )}
+    <header className="dashboard-header">
+      <span className="dashboard-header-title">{pageTitle}</span>
 
-      <Avatar className="h-8 w-8">
-        <AvatarFallback className="bg-brand-purple text-white text-xs font-semibold">
-          {userInfo?.initials ?? "…"}
-        </AvatarFallback>
-      </Avatar>
+      <div className="dashboard-header-right">
+        {userInfo && (
+          <div className="dashboard-header-user">
+            <p className="dashboard-header-name">{userInfo.fullName}</p>
+            {userInfo.orgName && (
+              <p className="dashboard-header-org">{userInfo.orgName}</p>
+            )}
+          </div>
+        )}
 
-      <button
-        onClick={handleLogout}
-        aria-label="Cerrar sesión"
-        className="text-brand-secondary hover:text-brand-purple transition-colors"
-      >
-        <LogOut className="h-4 w-4" />
-      </button>
+        <div className="dashboard-avatar">{userInfo?.initials ?? "…"}</div>
+
+        <button
+          onClick={handleLogout}
+          aria-label="Cerrar sesión"
+          className="dashboard-logout-btn"
+        >
+          <LogOut size={16} />
+        </button>
+      </div>
     </header>
   );
 }

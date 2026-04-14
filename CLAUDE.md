@@ -42,13 +42,34 @@ Protected routes are listed in `PROTECTED_ROUTES` in `src/middleware.ts`.
 
 Two separate clients — never mix them:
 
-- **Browser** (`src/lib/supabase.ts`) — singleton via module-level cache. Call `createClient()` once at module level in Client Components, not inside render.
+- **Browser** (`src/lib/supabase/client.ts`) — singleton via module-level cache. Call `createClient()` once at module level in Client Components, not inside render.
 - **Server** (`src/lib/supabase-server.ts`) — async factory `createServerSupabaseClient()`. Use in Server Components, Server Actions, and Route Handlers.
 - **Env vars** (`src/lib/env.ts`) — single source of truth for `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Always import `getEnvVars()` instead of reading `process.env` directly.
 
+### Dashboard Layout
+
+Protected pages live under `src/app/dashboard/` and share a shell layout (`src/app/dashboard/layout.tsx`) composed of:
+
+- `src/components/Sidebar.tsx` — fixed-width (`w-60`) left nav with brand-dark background. Uses `usePathname()` to highlight the active route. Nav items: Conversations, Contacts, Reports, Settings.
+- `src/components/Header.tsx` — top bar with user avatar, name/org, and logout. Reads user metadata from Supabase and calls `supabase.auth.signOut()` on logout.
+
+Current routes under `/dashboard`: `/conversations`, `/contacts`, `/reports`, `/settings`.
+
+### Brand Tokens (Tailwind)
+
+Brand colors are registered as Tailwind CSS custom properties in `src/app/globals.css` under `@theme inline` and can be used directly as utilities:
+
+| Utility class | Hex |
+|---|---|
+| `bg-brand-dark` / `text-brand-dark` | `#0A0A0A` |
+| `bg-brand-purple` / `text-brand-purple` | `#6B4E9E` |
+| `bg-brand-purple-light` | `#8B6BBF` |
+| `text-brand-gold` / `bg-brand-gold` | `#C9A55C` |
+| `text-brand-secondary` | `#6B6B6B` |
+
 ### CSS Pattern
 
-The login page (`src/app/login/page.tsx`) uses **custom CSS classes** defined in `src/app/globals.css` (`.login-bg`, `.login-input`, `.login-btn`, etc.) rather than Tailwind utilities, to implement the Glow Minimalista style. New pages should use **Tailwind utilities + shadcn components** unless they need the same bespoke visual treatment.
+The login page (`src/app/login/page.tsx`) uses **custom CSS classes** defined in `src/app/globals.css` (`.login-bg`, `.login-input`, `.login-btn`, etc.) rather than Tailwind utilities, to implement the Glow Minimalista style. New dashboard pages should use **Tailwind utilities + shadcn components** with the brand token classes above.
 
 ## Important Notes
 
@@ -93,71 +114,7 @@ The login page (`src/app/login/page.tsx`) uses **custom CSS classes** defined in
 4. **Animaciones sutiles** - Float para el logo, pulse para los glows, gradient-shift para botones
 5. **Lineas decorativas** - En las esquinas de la pantalla (desktop)
 
-### Inputs
-```css
-.input {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 18px 20px;
-  color: #FFFFFF;
-  backdrop-filter: blur(10px);
-}
-
-.input:focus {
-  border-color: rgba(201, 165, 92, 0.5);
-  box-shadow: 0 0 25px rgba(201, 165, 92, 0.15), inset 0 0 25px rgba(201, 165, 92, 0.03);
-}
-```
-
-### Boton Primario
-```css
-.btn-primary {
-  background: linear-gradient(135deg, #6B4E9E 0%, #8B6BBF 50%, #6B4E9E 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
-  border-radius: 14px;
-  padding: 20px;
-  color: #FFFFFF;
-  font-weight: 500;
-  box-shadow: 0 6px 30px rgba(107, 78, 158, 0.4);
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 40px rgba(107, 78, 158, 0.5);
-}
-```
-
-### Labels
-```css
-.label {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-```
-
-## Animaciones CSS
-
-```css
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.05); }
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-```
+The exact CSS for `.login-input`, `.login-btn`, `.login-label`, `.login-error`, glow elements, and keyframe animations is defined in `src/app/globals.css`.
 
 ## Logo
 
@@ -188,7 +145,7 @@ El logo de BeautyChat es una burbuja de chat dorada con:
 
 ## Tipografia
 
-- **Font family:** Inter, -apple-system, BlinkMacSystemFont, sans-serif
+- **Font family:** Geist Sans (loaded via `next/font/google`, CSS var `--font-geist-sans`). The login page overrides this with Inter via `.login-bg`.
 - **Titulos:** font-weight 500, letter-spacing -0.5px
 - **Labels:** font-weight 400, uppercase, letter-spacing 1.5px
 - **Botones:** font-weight 500, letter-spacing 0.5px

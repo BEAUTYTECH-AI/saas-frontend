@@ -7,11 +7,11 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="dashboard-layout">
       <Sidebar />
-      <div className="flex flex-col flex-1 overflow-hidden">
+      <div className="dashboard-content">
         <Header />
-        <main className="flex-1 overflow-auto p-6 bg-background">{children}</main>
+        <main className="dashboard-main">{children}</main>
       </div>
     </div>
   );
