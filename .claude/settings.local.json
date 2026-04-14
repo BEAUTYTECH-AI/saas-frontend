@@ -3,10 +3,12 @@
     "allow": [
       "Bash(npm install:*)",
       "Bash(npx shadcn@latest init -d)",
-      "Bash(npx shadcn@latest add input label card -y)",
+      "Bash(npx shadcn@latest add avatar separator tooltip)",
+      "Bash(npx tsc:*)",
       "Bash(npm run:*)",
-      "Bash(npx next:*)",
-      "Bash(npx eslint:*)"
+      "Bash(gh pr:*)",
+      "Bash(npm list:*)",
+      "Bash(npm audit:*)"
     ]
   }
 }
