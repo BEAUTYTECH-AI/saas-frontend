@@ -50,10 +50,10 @@ Two separate clients — never mix them:
 
 Protected pages live under `src/app/dashboard/` and share a shell layout (`src/app/dashboard/layout.tsx`) composed of:
 
-- `src/components/Sidebar.tsx` — fixed-width (`w-60`) left nav with brand-dark background. Uses `usePathname()` to highlight the active route. Nav items: Inicio, Conversations, Contacts, Reports, Settings.
+- `src/components/Sidebar.tsx` — fixed-width (`w-60`) left nav with brand-dark background. Uses `usePathname()` to highlight the active route. Nav items: Inicio, Conversaciones, Contactos, Reportes, Configuración.
 - `src/components/Header.tsx` — top bar with user avatar, name/org, and logout. Reads user metadata from Supabase and calls `supabase.auth.signOut()` on logout.
 
-Current routes under `/dashboard`: `/dashboard` (Inicio), `/conversations`, `/contacts`, `/reports`, `/settings`.
+Current routes: `/dashboard` (Inicio), `/dashboard/conversations`, `/dashboard/contacts`, `/dashboard/reports`, `/dashboard/settings`.
 
 ### Brand Tokens (Tailwind)
 
